@@ -1,0 +1,87 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-27 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "beneficiario",
+  "parentesco",
+  "numero_identificacion",
+  "porcentaje",
+  "monto",
+  "fecha_pago",
+  "referencia",
+  "asiento_contable"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "beneficiario",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Beneficiario",
+   "reqd": 1
+  },
+  {
+   "fieldname": "parentesco",
+   "fieldtype": "Data",
+   "label": "Parentesco"
+  },
+  {
+   "fieldname": "numero_identificacion",
+   "fieldtype": "Data",
+   "label": "Número de Identificación"
+  },
+  {
+   "columns": 1,
+   "fieldname": "porcentaje",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Porcentaje"
+  },
+  {
+   "columns": 2,
+   "fieldname": "monto",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Monto",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "fecha_pago",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha de Pago"
+  },
+  {
+   "columns": 1,
+   "fieldname": "referencia",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Cheque / Referencia"
+  },
+  {
+   "columns": 2,
+   "fieldname": "asiento_contable",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Asiento Contable",
+   "options": "Journal Entry"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-28 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Seguros",
+ "name": "Pago Reclamo Seguro",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

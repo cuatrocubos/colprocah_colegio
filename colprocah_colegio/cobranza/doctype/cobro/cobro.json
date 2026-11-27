@@ -1,0 +1,264 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "COB-.YYYY.-.#####",
+ "creation": "2026-11-27 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tipo_pagador",
+  "pagador",
+  "nombre_pagador",
+  "fecha",
+  "column_break_pag",
+  "mode_of_payment",
+  "cuenta",
+  "referencia",
+  "fecha_referencia",
+  "company",
+  "montos_section",
+  "monto_recibido",
+  "column_break_montos",
+  "total_aplicado",
+  "column_break_montos2",
+  "diferencia",
+  "colegiados_section",
+  "colegiados",
+  "aplicacion_section",
+  "aplicaciones",
+  "notas_section",
+  "observaciones",
+  "amended_from",
+  "connections_tab"
+ ],
+ "fields": [
+  {
+   "default": "Empresa",
+   "fieldname": "tipo_pagador",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Pagado por",
+   "options": "Empresa\nColegiado",
+   "reqd": 1
+  },
+  {
+   "description": "La empresa que paga por sus empleados colegiados, o el colegiado que paga.",
+   "fieldname": "pagador",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Pagador",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "pagador.customer_name",
+   "fieldname": "nombre_pagador",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nombre del Pagador",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "description": "Fecha de las facturas y del pago.",
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha de Pago",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_pag",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mode_of_payment",
+   "fieldtype": "Link",
+   "label": "Modo de Pago",
+   "options": "Mode of Payment",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cuenta",
+   "fieldtype": "Link",
+   "label": "Cuenta Bancaria",
+   "options": "Account",
+   "read_only": 1
+  },
+  {
+   "description": "Número de depósito, transferencia o cheque.",
+   "fieldname": "referencia",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Referencia"
+  },
+  {
+   "fieldname": "fecha_referencia",
+   "fieldtype": "Date",
+   "label": "Fecha de Referencia"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Compañía",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "montos_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "monto_recibido",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Monto Recibido",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_montos",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_aplicado",
+   "fieldtype": "Currency",
+   "label": "Total Aplicado",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_montos2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Debe ser cero: no se reciben pagos adelantados ni saldos a favor.",
+   "fieldname": "diferencia",
+   "fieldtype": "Currency",
+   "label": "Diferencia",
+   "read_only": 1
+  },
+  {
+   "fieldname": "colegiados_section",
+   "fieldtype": "Section Break",
+   "label": "Colegiados"
+  },
+  {
+   "fieldname": "colegiados",
+   "fieldtype": "Table",
+   "label": "Colegiados",
+   "options": "Cobro Colegiado"
+  },
+  {
+   "collapsible": 1,
+   "description": "Se calcula al guardar: período más antiguo primero y, dentro del período, por prioridad.",
+   "fieldname": "aplicacion_section",
+   "fieldtype": "Section Break",
+   "label": "Aplicación a Cargos"
+  },
+  {
+   "fieldname": "aplicaciones",
+   "fieldtype": "Table",
+   "label": "Aplicación",
+   "options": "Cobro Aplicacion",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "notas_section",
+   "fieldtype": "Section Break",
+   "label": "Observaciones"
+  },
+  {
+   "fieldname": "observaciones",
+   "fieldtype": "Small Text",
+   "label": "Observaciones"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Modificado desde",
+   "no_copy": 1,
+   "options": "Cobro",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Conexiones",
+   "show_dashboard": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-28 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cobranza",
+ "name": "Cobro",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1
+  }
+ ],
+ "search_fields": "nombre_pagador,referencia",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nombre_pagador",
+ "track_changes": 1
+}

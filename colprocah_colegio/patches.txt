@@ -2,3 +2,4 @@
 
 [post_model_sync]
 colprocah_colegio.patches.setup_loan_applicant_fields
+colprocah_colegio.patches.rename_subscription_past_due_status

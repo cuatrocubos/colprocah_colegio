@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\": \"X8-WCnKMU8\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003eSeguros\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"aaMs3fquaG\", \"type\": \"card\", \"data\": {\"card_name\": \"Configuraci\\u00f3n\", \"col\": 4}}, {\"id\": \"S0Hl5pjtxY\", \"type\": \"card\", \"data\": {\"card_name\": \"Polizas\", \"col\": 4}}]",
+ "content": "[{\"id\": \"X8-WCnKMU8\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Seguros</span>\", \"col\": 12}}, {\"id\": \"sc-afil01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Afiliaciones Activas\", \"col\": 4}}, {\"id\": \"sc-recl01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Reclamos Abiertos\", \"col\": 4}}, {\"id\": \"sc-list01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Listado de Asegurados\", \"col\": 4}}, {\"id\": \"cd-aseg01\", \"type\": \"card\", \"data\": {\"card_name\": \"Asegurados\", \"col\": 4}}, {\"id\": \"S0Hl5pjtxY\", \"type\": \"card\", \"data\": {\"card_name\": \"P\\u00f3lizas\", \"col\": 4}}, {\"id\": \"aaMs3fquaG\", \"type\": \"card\", \"data\": {\"card_name\": \"Configuraci\\u00f3n\", \"col\": 4}}]",
  "creation": "2024-08-06 17:46:41.992191",
  "custom_blocks": [],
  "docstatus": 0,
@@ -13,6 +13,74 @@
  "is_hidden": 0,
  "label": "Seguros",
  "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Asegurados",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Afiliaci\u00f3n de Seguro",
+   "link_count": 0,
+   "link_to": "Afiliacion de Seguro",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reclamo de Seguro",
+   "link_count": 0,
+   "link_to": "Reclamo de Seguro",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Listado de Asegurados",
+   "link_count": 0,
+   "link_to": "Listado de Asegurados",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "P\u00f3lizas",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "P\u00f3liza de Seguro",
+   "link_count": 0,
+   "link_to": "Poliza de Seguro",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Plan de Seguro",
+   "link_count": 0,
+   "link_to": "Plan de Seguro",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
   {
    "hidden": 0,
    "is_query_report": 0,
@@ -31,38 +99,9 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Polizas",
-   "link_count": 2,
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Poliza de Seguro",
-   "link_count": 0,
-   "link_to": "Poliza de Seguro",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Planes",
-   "link_count": 0,
-   "link_to": "Plan de Seguro",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
   }
  ],
- "modified": "2026-11-26 23:58:22.149748",
+ "modified": "2026-11-27 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Seguros",
  "name": "Seguros",
@@ -73,7 +112,32 @@
  "quick_lists": [],
  "roles": [],
  "sequence_id": 29.0,
- "shortcuts": [],
+ "shortcuts": [
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "format": "{} Activas",
+   "label": "Afiliaciones Activas",
+   "link_to": "Afiliacion de Seguro",
+   "stats_filter": "[[\"Afiliacion de Seguro\",\"estado\",\"=\",\"Activa\",false]]",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "format": "{} Abiertos",
+   "label": "Reclamos Abiertos",
+   "link_to": "Reclamo de Seguro",
+   "stats_filter": "[[\"Reclamo de Seguro\",\"estado\",\"in\",[\"Presentado\",\"En Tr\u00e1mite\",\"Aprobado\"],false]]",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "Listado de Asegurados",
+   "link_to": "Listado de Asegurados",
+   "type": "Report"
+  }
+ ],
  "standard": 1,
  "title": "Seguros",
  "type": "Workspace"

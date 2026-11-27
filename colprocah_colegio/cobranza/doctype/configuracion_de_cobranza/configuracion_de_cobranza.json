@@ -1,0 +1,282 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-27 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "generacion_activa",
+  "dia_generacion",
+  "dia_vencimiento",
+  "column_break_gen",
+  "company",
+  "price_list",
+  "fecha_corte",
+  "item_prestamo",
+  "cobros_section",
+  "tipo_comprobante",
+  "column_break_cobros",
+  "mode_of_payment",
+  "condiciones_section",
+  "condiciones_facturables",
+  "prioridad_section",
+  "prioridad_prestamo",
+  "prioridad_seguro",
+  "column_break_prio",
+  "prioridad_cuota",
+  "prioridad_mora",
+  "mora_section",
+  "mora_activa",
+  "dias_para_mora",
+  "item_mora",
+  "column_break_mora",
+  "tipo_mora",
+  "valor_mora",
+  "frecuencia_mora",
+  "conceptos_mora_section",
+  "conceptos_mora"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "description": "Cada día se generan los cargos del período actual que falten. Nunca se generan períodos futuros.",
+   "fieldname": "generacion_activa",
+   "fieldtype": "Check",
+   "label": "Generar Cargos Automáticamente"
+  },
+  {
+   "default": "1",
+   "description": "Día del mes a partir del cual se generan los cargos del período.",
+   "fieldname": "dia_generacion",
+   "fieldtype": "Int",
+   "label": "Día de Generación",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "description": "Día del mes en que vence cada cargo. 0 = último día del mes.",
+   "fieldname": "dia_vencimiento",
+   "fieldtype": "Int",
+   "label": "Día de Vencimiento",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_gen",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Colegio de Profesionales en Ciencias Agrícolas de Honduras",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Compañía",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "Venta estándar",
+   "fieldname": "price_list",
+   "fieldtype": "Link",
+   "label": "Lista de Precios",
+   "options": "Price List",
+   "reqd": 1
+  },
+  {
+   "description": "Fecha en que las facturas borrador de suscripciones pasaron a cargos.",
+   "fieldname": "fecha_corte",
+   "fieldtype": "Date",
+   "label": "Suscripciones Retiradas el",
+   "read_only": 1
+  },
+  {
+   "default": "PREST-FAM",
+   "fieldname": "item_prestamo",
+   "fieldtype": "Link",
+   "label": "Concepto de Préstamos FAM",
+   "options": "Item"
+  },
+  {
+   "fieldname": "cobros_section",
+   "fieldtype": "Section Break",
+   "label": "Cobros"
+  },
+  {
+   "default": "Recibo",
+   "description": "Comprobante de las facturas que generan los cobros.",
+   "fieldname": "tipo_comprobante",
+   "fieldtype": "Select",
+   "label": "Tipo de Comprobante",
+   "options": "Recibo\nFactura"
+  },
+  {
+   "fieldname": "column_break_cobros",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mode_of_payment",
+   "fieldtype": "Link",
+   "label": "Modo de Pago Predeterminado",
+   "options": "Mode of Payment"
+  },
+  {
+   "description": "Los colegiados en otra condición no generan cargos nuevos (incluye seguros y préstamos).",
+   "fieldname": "condiciones_section",
+   "fieldtype": "Section Break",
+   "label": "Condiciones que Generan Cargos"
+  },
+  {
+   "fieldname": "condiciones_facturables",
+   "fieldtype": "Table",
+   "label": "Condiciones",
+   "options": "Condicion Facturable"
+  },
+  {
+   "description": "Los pagos se aplican primero al período más antiguo y, dentro de cada período, por prioridad (menor número primero). Cada cargo puede cambiar su prioridad.",
+   "fieldname": "prioridad_section",
+   "fieldtype": "Section Break",
+   "label": "Prioridad de Aplicación de Pagos"
+  },
+  {
+   "default": "1",
+   "fieldname": "prioridad_prestamo",
+   "fieldtype": "Int",
+   "label": "Préstamos"
+  },
+  {
+   "default": "2",
+   "fieldname": "prioridad_seguro",
+   "fieldtype": "Int",
+   "label": "Seguros"
+  },
+  {
+   "fieldname": "column_break_prio",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "3",
+   "fieldname": "prioridad_cuota",
+   "fieldtype": "Int",
+   "label": "Cuotas"
+  },
+  {
+   "default": "4",
+   "fieldname": "prioridad_mora",
+   "fieldtype": "Int",
+   "label": "Mora"
+  },
+  {
+   "fieldname": "mora_section",
+   "fieldtype": "Section Break",
+   "label": "Mora"
+  },
+  {
+   "default": "0",
+   "fieldname": "mora_activa",
+   "fieldtype": "Check",
+   "label": "Generar Mora"
+  },
+  {
+   "depends_on": "mora_activa",
+   "description": "Días después del vencimiento de un cargo a partir de los cuales se genera la mora.",
+   "fieldname": "dias_para_mora",
+   "fieldtype": "Int",
+   "label": "Días de Atraso para Mora",
+   "mandatory_depends_on": "mora_activa",
+   "non_negative": 1
+  },
+  {
+   "default": "CO-M",
+   "depends_on": "mora_activa",
+   "fieldname": "item_mora",
+   "fieldtype": "Link",
+   "label": "Concepto de Mora",
+   "mandatory_depends_on": "mora_activa",
+   "options": "Item"
+  },
+  {
+   "fieldname": "column_break_mora",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Monto Fijo",
+   "depends_on": "mora_activa",
+   "fieldname": "tipo_mora",
+   "fieldtype": "Select",
+   "label": "Cálculo",
+   "options": "Monto Fijo\nPorcentaje del Saldo"
+  },
+  {
+   "depends_on": "mora_activa",
+   "description": "Monto fijo en lempiras o porcentaje del saldo del cargo vencido.",
+   "fieldname": "valor_mora",
+   "fieldtype": "Float",
+   "label": "Valor",
+   "mandatory_depends_on": "mora_activa"
+  },
+  {
+   "default": "Una vez por cargo",
+   "depends_on": "mora_activa",
+   "fieldname": "frecuencia_mora",
+   "fieldtype": "Select",
+   "label": "Frecuencia",
+   "options": "Una vez por cargo\nCada mes mientras siga pendiente"
+  },
+  {
+   "depends_on": "mora_activa",
+   "fieldname": "conceptos_mora_section",
+   "fieldtype": "Section Break",
+   "label": "Conceptos que Generan Mora"
+  },
+  {
+   "fieldname": "conceptos_mora",
+   "fieldtype": "Table",
+   "label": "Conceptos",
+   "options": "Concepto Mora"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-28 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cobranza",
+ "name": "Configuracion de Cobranza",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

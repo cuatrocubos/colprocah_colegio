@@ -6,7 +6,25 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "aseguradora_name"
+  "aseguradora_name",
+  "rtn",
+  "proveedor",
+  "column_break_gen",
+  "activo",
+  "telefono",
+  "email",
+  "sitio_web",
+  "contacto_section",
+  "contacto_nombre",
+  "contacto_puesto",
+  "column_break_contacto",
+  "contacto_telefono",
+  "contacto_email",
+  "notas_section",
+  "direccion",
+  "column_break_notas",
+  "notas",
+  "connections_tab"
  ],
  "fields": [
   {
@@ -16,11 +34,109 @@
    "label": "Nombre Aseguradora",
    "reqd": 1,
    "unique": 1
+  },
+  {
+   "fieldname": "rtn",
+   "fieldtype": "Data",
+   "label": "RTN"
+  },
+  {
+   "description": "Proveedor usado para registrar los pagos de primas a la aseguradora.",
+   "fieldname": "proveedor",
+   "fieldtype": "Link",
+   "label": "Proveedor",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "column_break_gen",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "activo",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Activa"
+  },
+  {
+   "fieldname": "telefono",
+   "fieldtype": "Data",
+   "label": "Teléfono",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Correo Electrónico",
+   "options": "Email"
+  },
+  {
+   "fieldname": "sitio_web",
+   "fieldtype": "Data",
+   "label": "Sitio Web",
+   "options": "URL"
+  },
+  {
+   "fieldname": "contacto_section",
+   "fieldtype": "Section Break",
+   "label": "Contacto / Ejecutivo de Cuenta"
+  },
+  {
+   "fieldname": "contacto_nombre",
+   "fieldtype": "Data",
+   "label": "Nombre"
+  },
+  {
+   "fieldname": "contacto_puesto",
+   "fieldtype": "Data",
+   "label": "Puesto"
+  },
+  {
+   "fieldname": "column_break_contacto",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contacto_telefono",
+   "fieldtype": "Data",
+   "label": "Teléfono",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "contacto_email",
+   "fieldtype": "Data",
+   "label": "Correo Electrónico",
+   "options": "Email"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "notas_section",
+   "fieldtype": "Section Break",
+   "label": "Dirección y Notas"
+  },
+  {
+   "fieldname": "direccion",
+   "fieldtype": "Small Text",
+   "label": "Dirección"
+  },
+  {
+   "fieldname": "column_break_notas",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notas",
+   "fieldtype": "Small Text",
+   "label": "Notas"
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Conexiones",
+   "show_dashboard": 1
   }
  ],
- "index_web_pages_for_search": 1,
+ "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2024-08-06 17:55:03.403095",
+ "modified": "2026-11-28 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Seguros",
  "name": "Aseguradora",
@@ -38,8 +154,22 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Usuario de Seguros",
+   "share": 1,
+   "write": 1
   }
  ],
+ "quick_entry": 0,
+ "search_fields": "rtn",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []

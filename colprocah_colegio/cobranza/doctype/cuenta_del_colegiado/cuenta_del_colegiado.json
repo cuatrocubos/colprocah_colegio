@@ -1,0 +1,204 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:colegiado",
+ "creation": "2026-11-27 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "colegiado",
+  "nombre_colegiado",
+  "codigo_colegiado",
+  "column_break_col",
+  "condicion",
+  "lugar_trabajo",
+  "activa",
+  "cargos_section",
+  "cargos_programados",
+  "seguros_section",
+  "html_seguros_prestamos",
+  "pendientes_section",
+  "html_pendientes",
+  "total_pendiente",
+  "notas_section",
+  "observaciones",
+  "connections_tab"
+ ],
+ "fields": [
+  {
+   "fieldname": "colegiado",
+   "fieldtype": "Link",
+   "label": "Colegiado",
+   "options": "Customer",
+   "reqd": 1,
+   "set_only_once": 1,
+   "unique": 1
+  },
+  {
+   "fetch_from": "colegiado.customer_name",
+   "fieldname": "nombre_colegiado",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "label": "Nombre",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "colegiado.codigo_colegiado",
+   "fieldname": "codigo_colegiado",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Código Colegiación",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "colegiado.condicion",
+   "fieldname": "condicion",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Condición",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "colegiado.lugar_trabajo",
+   "fieldname": "lugar_trabajo",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Lugar de Trabajo",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "description": "Una cuenta inactiva no genera cargos nuevos.",
+   "fieldname": "activa",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Activa"
+  },
+  {
+   "description": "Cuotas y otros cobros del colegiado. Los seguros y préstamos se toman de sus afiliaciones y préstamos FAM.",
+   "fieldname": "cargos_section",
+   "fieldtype": "Section Break",
+   "label": "Cargos Programados"
+  },
+  {
+   "fieldname": "cargos_programados",
+   "fieldtype": "Table",
+   "label": "Cargos Programados",
+   "options": "Cargo Programado"
+  },
+  {
+   "collapsible": 0,
+   "fieldname": "seguros_section",
+   "fieldtype": "Section Break",
+   "label": "Seguros y Préstamos (solo lectura)"
+  },
+  {
+   "fieldname": "html_seguros_prestamos",
+   "fieldtype": "HTML",
+   "label": "Seguros y Préstamos"
+  },
+  {
+   "fieldname": "pendientes_section",
+   "fieldtype": "Section Break",
+   "label": "Pendiente por Período"
+  },
+  {
+   "fieldname": "html_pendientes",
+   "fieldtype": "HTML",
+   "label": "Pendiente por Período"
+  },
+  {
+   "fieldname": "total_pendiente",
+   "fieldtype": "Currency",
+   "label": "Total Pendiente",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "notas_section",
+   "fieldtype": "Section Break",
+   "label": "Observaciones"
+  },
+  {
+   "fieldname": "observaciones",
+   "fieldtype": "Small Text",
+   "label": "Observaciones"
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Conexiones",
+   "show_dashboard": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-28 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cobranza",
+ "name": "Cuenta del Colegiado",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1
+  }
+ ],
+ "search_fields": "nombre_colegiado,codigo_colegiado",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nombre_colegiado",
+ "track_changes": 1
+}

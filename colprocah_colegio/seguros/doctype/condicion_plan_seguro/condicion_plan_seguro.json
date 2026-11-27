@@ -1,0 +1,68 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-27 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "fecha_desde",
+  "fecha_hasta",
+  "suma_asegurada",
+  "cuota_mensual",
+  "observaciones"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "fecha_desde",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Vigente Desde",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "fecha_hasta",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Vigente Hasta",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "suma_asegurada",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Suma Asegurada",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "cuota_mensual",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Cuota Mensual",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "observaciones",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Observaciones"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-28 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Seguros",
+ "name": "Condicion Plan Seguro",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

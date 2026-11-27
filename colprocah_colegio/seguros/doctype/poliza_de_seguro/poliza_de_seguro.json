@@ -10,51 +10,69 @@
   "tipo_seguro",
   "column_break_fyty",
   "numero_poliza",
+  "estado",
   "section_break_xqmm",
   "fecha_inicio",
   "fecha_cancelacion",
   "column_break_vsjf",
-  "estado",
+  "vigencia_desde",
+  "vigencia_hasta",
   "renovaciones_section",
   "tabla_renovaciones",
+  "condiciones_section",
+  "documento_poliza",
+  "condiciones",
   "connections"
  ],
  "fields": [
   {
-   "fieldname": "numero_poliza",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "N\u00famero de P\u00f3liza",
-   "reqd": 1,
-   "unique": 1
-  },
-  {
    "fieldname": "aseguradora",
    "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Aseguradora",
-   "options": "Aseguradora"
+   "options": "Aseguradora",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tipo_seguro",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tipo de Seguro",
+   "options": "Vida Colectivo\nGastos Medicos",
+   "reqd": 1
   },
   {
    "fieldname": "column_break_fyty",
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "section_break_xqmm",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "column_break_vsjf",
-   "fieldtype": "Column Break"
+   "fieldname": "numero_poliza",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Número de Póliza",
+   "reqd": 1,
+   "unique": 1
   },
   {
    "default": "Vigente",
+   "description": "Vigente o Vencida se calcula con las vigencias; Cancelada se asigna a mano.",
    "fieldname": "estado",
    "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Estado",
    "options": "Vigente\nVencida\nCancelada",
    "reqd": 1
   },
   {
+   "fieldname": "section_break_xqmm",
+   "fieldtype": "Section Break",
+   "label": "Vigencia"
+  },
+  {
+   "description": "Fecha en que COLPROCAH contrató la póliza por primera vez.",
    "fieldname": "fecha_inicio",
    "fieldtype": "Date",
    "label": "Fecha de Inicio",
@@ -64,35 +82,65 @@
    "depends_on": "eval:doc.estado=='Cancelada'",
    "fieldname": "fecha_cancelacion",
    "fieldtype": "Date",
-   "label": "Fecha de Cancelaci\u00f3n",
+   "label": "Fecha de Cancelación",
    "mandatory_depends_on": "eval:doc.estado=='Cancelada'"
   },
   {
-   "fieldname": "tipo_seguro",
-   "fieldtype": "Select",
-   "label": "Tipo de Seguro",
-   "options": "Vida Colectivo\nGastos Medicos",
-   "reqd": 1
+   "fieldname": "column_break_vsjf",
+   "fieldtype": "Column Break"
   },
   {
+   "fieldname": "vigencia_desde",
+   "fieldtype": "Date",
+   "label": "Vigencia Actual Desde",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vigencia_hasta",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Vigencia Actual Hasta",
+   "read_only": 1
+  },
+  {
+   "description": "Una fila por año de vigencia. Use el botón Renovar para agregar la siguiente.",
    "fieldname": "renovaciones_section",
    "fieldtype": "Section Break",
-   "label": "Renovaciones"
+   "label": "Vigencias (renovaciones anuales)"
   },
   {
    "fieldname": "tabla_renovaciones",
    "fieldtype": "Table",
-   "options": "Renovaciones Poliza Seguro"
+   "label": "Vigencias",
+   "options": "Renovaciones Poliza Seguro",
+   "reqd": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "condiciones_section",
+   "fieldtype": "Section Break",
+   "label": "Condiciones Generales"
+  },
+  {
+   "fieldname": "documento_poliza",
+   "fieldtype": "Attach",
+   "label": "Documento de la Póliza"
+  },
+  {
+   "fieldname": "condiciones",
+   "fieldtype": "Text Editor",
+   "label": "Condiciones Generales"
   },
   {
    "fieldname": "connections",
    "fieldtype": "Tab Break",
-   "label": "Connections"
+   "label": "Conexiones",
+   "show_dashboard": 1
   }
  ],
- "index_web_pages_for_search": 1,
+ "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2024-12-17 09:40:59.605790",
+ "modified": "2026-11-28 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Seguros",
  "name": "Poliza de Seguro",
@@ -110,9 +158,23 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Usuario de Seguros",
+   "share": 1,
+   "write": 1
   }
  ],
+ "show_title_field_in_link": 0,
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "numero_poliza"
 }

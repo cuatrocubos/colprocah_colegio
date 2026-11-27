@@ -1,0 +1,315 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "AFS-.YYYY.-.#####",
+ "creation": "2026-11-27 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "colegiado",
+  "nombre_colegiado",
+  "codigo_colegiado",
+  "numero_identificacion",
+  "fecha_nacimiento",
+  "column_break_col",
+  "plan",
+  "poliza",
+  "aseguradora",
+  "tipo_seguro",
+  "con_dependientes",
+  "estado_section",
+  "estado",
+  "fecha_afiliacion",
+  "column_break_estado",
+  "fecha_baja",
+  "motivo_baja",
+  "observaciones",
+  "condiciones_section",
+  "unidades",
+  "suma_asegurada",
+  "cuota_mensual",
+  "column_break_fact",
+  "suscripcion",
+  "afiliacion_anterior",
+  "beneficiarios_section",
+  "beneficiarios",
+  "total_porcentaje",
+  "dependientes_section",
+  "dependientes",
+  "connections_tab"
+ ],
+ "fields": [
+  {
+   "fieldname": "colegiado",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Colegiado",
+   "options": "Customer",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fetch_from": "colegiado.customer_name",
+   "fieldname": "nombre_colegiado",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "label": "Nombre",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "colegiado.codigo_colegiado",
+   "fieldname": "codigo_colegiado",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Código Colegiación",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "colegiado.numero_identificacion",
+   "fieldname": "numero_identificacion",
+   "fieldtype": "Data",
+   "label": "Número de Identificación",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "colegiado.fecha_nacimiento",
+   "fieldname": "fecha_nacimiento",
+   "fieldtype": "Date",
+   "label": "Fecha de Nacimiento",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "plan",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Plan de Seguro",
+   "options": "Plan de Seguro",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fetch_from": "plan.poliza",
+   "fieldname": "poliza",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Póliza",
+   "options": "Poliza de Seguro",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "plan.aseguradora",
+   "fieldname": "aseguradora",
+   "fieldtype": "Link",
+   "label": "Aseguradora",
+   "options": "Aseguradora",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "plan.tipo_seguro",
+   "fieldname": "tipo_seguro",
+   "fieldtype": "Data",
+   "label": "Tipo de Seguro",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "plan.con_dependientes",
+   "fieldname": "con_dependientes",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Incluye Dependientes",
+   "read_only": 1
+  },
+  {
+   "fieldname": "estado_section",
+   "fieldtype": "Section Break",
+   "label": "Estado"
+  },
+  {
+   "default": "Activa",
+   "fieldname": "estado",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Estado",
+   "options": "Activa\nDada de Baja",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "fecha_afiliacion",
+   "fieldtype": "Date",
+   "label": "Fecha de Afiliación",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_estado",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.estado=='Dada de Baja'",
+   "fieldname": "fecha_baja",
+   "fieldtype": "Date",
+   "label": "Fecha de Baja",
+   "mandatory_depends_on": "eval:doc.estado=='Dada de Baja'"
+  },
+  {
+   "depends_on": "eval:doc.estado=='Dada de Baja'",
+   "fieldname": "motivo_baja",
+   "fieldtype": "Select",
+   "label": "Motivo de Baja",
+   "mandatory_depends_on": "eval:doc.estado=='Dada de Baja'",
+   "options": "\nRenuncia\nFallecimiento\nMora\nCambio de Plan\nOtro"
+  },
+  {
+   "fieldname": "observaciones",
+   "fieldtype": "Small Text",
+   "label": "Observaciones"
+  },
+  {
+   "description": "Mientras la afiliación está activa, la cuota se genera cada mes como cargo del colegiado.",
+   "fieldname": "condiciones_section",
+   "fieldtype": "Section Break",
+   "label": "Condiciones"
+  },
+  {
+   "default": "1",
+   "description": "Unidades contratadas del plan; la suma asegurada y la cuota se multiplican.",
+   "fieldname": "unidades",
+   "fieldtype": "Int",
+   "label": "Unidades",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "suma_asegurada",
+   "fieldtype": "Currency",
+   "label": "Suma Asegurada",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cuota_mensual",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Cuota Mensual",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_fact",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "suscripcion",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Suscripción (anterior)",
+   "options": "Subscription",
+   "read_only": 1
+  },
+  {
+   "depends_on": "afiliacion_anterior",
+   "fieldname": "afiliacion_anterior",
+   "fieldtype": "Link",
+   "label": "Afiliación Anterior",
+   "options": "Afiliacion de Seguro",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.tipo_seguro=='Vida Colectivo'",
+   "fieldname": "beneficiarios_section",
+   "fieldtype": "Section Break",
+   "label": "Beneficiarios"
+  },
+  {
+   "fieldname": "beneficiarios",
+   "fieldtype": "Table",
+   "label": "Beneficiarios",
+   "options": "Beneficiario Seguro"
+  },
+  {
+   "fieldname": "total_porcentaje",
+   "fieldtype": "Percent",
+   "label": "Total Porcentaje",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.con_dependientes",
+   "fieldname": "dependientes_section",
+   "fieldtype": "Section Break",
+   "label": "Dependientes"
+  },
+  {
+   "fieldname": "dependientes",
+   "fieldtype": "Table",
+   "label": "Dependientes",
+   "options": "Dependiente Seguro"
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Conexiones",
+   "show_dashboard": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-28 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Seguros",
+ "name": "Afiliacion de Seguro",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Usuario de Seguros",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User"
+  }
+ ],
+ "search_fields": "nombre_colegiado,codigo_colegiado,plan",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nombre_colegiado",
+ "track_changes": 1
+}

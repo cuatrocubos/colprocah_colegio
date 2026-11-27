@@ -1,0 +1,280 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "RCL-.YYYY.-.#####",
+ "creation": "2026-11-27 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "afiliacion",
+  "colegiado",
+  "nombre_colegiado",
+  "codigo_colegiado",
+  "column_break_af",
+  "plan",
+  "poliza",
+  "aseguradora",
+  "tipo_seguro",
+  "siniestro_section",
+  "tipo_siniestro",
+  "fecha_siniestro",
+  "fecha_presentacion",
+  "column_break_sin",
+  "estado",
+  "numero_reclamo_aseguradora",
+  "fecha_resolucion",
+  "descripcion",
+  "montos_section",
+  "suma_asegurada",
+  "monto_reclamado",
+  "column_break_montos",
+  "monto_aprobado",
+  "motivo_rechazo",
+  "pagos_section",
+  "pagos",
+  "total_pagado",
+  "saldo_pendiente",
+  "connections_tab"
+ ],
+ "fields": [
+  {
+   "fieldname": "afiliacion",
+   "fieldtype": "Link",
+   "label": "Afiliación",
+   "options": "Afiliacion de Seguro",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "afiliacion.colegiado",
+   "fieldname": "colegiado",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Colegiado",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "afiliacion.nombre_colegiado",
+   "fieldname": "nombre_colegiado",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nombre",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "afiliacion.codigo_colegiado",
+   "fieldname": "codigo_colegiado",
+   "fieldtype": "Data",
+   "label": "Código Colegiación",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_af",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "afiliacion.plan",
+   "fieldname": "plan",
+   "fieldtype": "Link",
+   "label": "Plan de Seguro",
+   "options": "Plan de Seguro",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "afiliacion.poliza",
+   "fieldname": "poliza",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Póliza",
+   "options": "Poliza de Seguro",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "afiliacion.aseguradora",
+   "fieldname": "aseguradora",
+   "fieldtype": "Link",
+   "label": "Aseguradora",
+   "options": "Aseguradora",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "afiliacion.tipo_seguro",
+   "fieldname": "tipo_seguro",
+   "fieldtype": "Data",
+   "label": "Tipo de Seguro",
+   "read_only": 1
+  },
+  {
+   "fieldname": "siniestro_section",
+   "fieldtype": "Section Break",
+   "label": "Siniestro"
+  },
+  {
+   "fieldname": "tipo_siniestro",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tipo de Siniestro",
+   "options": "Fallecimiento\nGastos Médicos\nIncapacidad\nOtro",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fecha_siniestro",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha del Siniestro",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "description": "Fecha en que se presentó el reclamo a la aseguradora.",
+   "fieldname": "fecha_presentacion",
+   "fieldtype": "Date",
+   "label": "Fecha de Presentación"
+  },
+  {
+   "fieldname": "column_break_sin",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Presentado",
+   "fieldname": "estado",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Estado",
+   "options": "Presentado\nEn Trámite\nAprobado\nRechazado\nPagado",
+   "reqd": 1
+  },
+  {
+   "fieldname": "numero_reclamo_aseguradora",
+   "fieldtype": "Data",
+   "label": "Número de Reclamo (Aseguradora)"
+  },
+  {
+   "depends_on": "eval:['Aprobado','Rechazado','Pagado'].includes(doc.estado)",
+   "fieldname": "fecha_resolucion",
+   "fieldtype": "Date",
+   "label": "Fecha de Resolución"
+  },
+  {
+   "fieldname": "descripcion",
+   "fieldtype": "Small Text",
+   "label": "Descripción"
+  },
+  {
+   "fieldname": "montos_section",
+   "fieldtype": "Section Break",
+   "label": "Montos"
+  },
+  {
+   "description": "Suma asegurada de la afiliación a la fecha del siniestro.",
+   "fieldname": "suma_asegurada",
+   "fieldtype": "Currency",
+   "label": "Suma Asegurada",
+   "read_only": 1
+  },
+  {
+   "fieldname": "monto_reclamado",
+   "fieldtype": "Currency",
+   "label": "Monto Reclamado"
+  },
+  {
+   "fieldname": "column_break_montos",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:['Aprobado','Pagado'].includes(doc.estado)",
+   "fieldname": "monto_aprobado",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Monto Aprobado",
+   "mandatory_depends_on": "eval:['Aprobado','Pagado'].includes(doc.estado)"
+  },
+  {
+   "depends_on": "eval:doc.estado=='Rechazado'",
+   "fieldname": "motivo_rechazo",
+   "fieldtype": "Small Text",
+   "label": "Motivo de Rechazo",
+   "mandatory_depends_on": "eval:doc.estado=='Rechazado'"
+  },
+  {
+   "depends_on": "eval:['Aprobado','Pagado'].includes(doc.estado)",
+   "fieldname": "pagos_section",
+   "fieldtype": "Section Break",
+   "label": "Pagos a Beneficiarios"
+  },
+  {
+   "fieldname": "pagos",
+   "fieldtype": "Table",
+   "label": "Pagos",
+   "options": "Pago Reclamo Seguro"
+  },
+  {
+   "fieldname": "total_pagado",
+   "fieldtype": "Currency",
+   "label": "Total Pagado",
+   "read_only": 1
+  },
+  {
+   "fieldname": "saldo_pendiente",
+   "fieldtype": "Currency",
+   "label": "Saldo Pendiente",
+   "read_only": 1
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Conexiones",
+   "show_dashboard": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-28 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Seguros",
+ "name": "Reclamo de Seguro",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Usuario de Seguros",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "search_fields": "nombre_colegiado,codigo_colegiado",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nombre_colegiado",
+ "track_changes": 1
+}

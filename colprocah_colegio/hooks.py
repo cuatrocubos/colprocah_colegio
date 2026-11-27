@@ -141,7 +141,9 @@ fixtures = [
 doc_events = {
     "Sales Invoice": {
         "before_insert": "colprocah_colegio.events.sales_invoice.set_original_posting_date",
-        "validate": "colprocah_colegio.fam_cobros.validate_loan_lines"
+        "validate": "colprocah_colegio.fam_cobros.validate_loan_lines",
+        "on_submit": "colprocah_colegio.cobranza.cobros.recalcular_cargos_de_factura",
+        "on_cancel": "colprocah_colegio.cobranza.cobros.recalcular_cargos_de_factura"
     },
     "Payment Entry": {
         "on_submit": "colprocah_colegio.fam_cobros.create_loan_repayments",
@@ -162,11 +164,27 @@ doc_events = {
 
 after_migrate = [
     "colprocah_colegio.lending.setup_loan_fields",
-    "colprocah_colegio.fam_cobros.setup_fam_collections"
+    "colprocah_colegio.fam_cobros.setup_fam_collections",
+    "colprocah_colegio.cobranza.setup.after_migrate"
 ]
 
-doctype_js = {"Sales Invoice": "public/js/sales_invoice.js"}
+doctype_js = {
+    "Sales Invoice": "public/js/sales_invoice.js",
+    "Customer": "public/js/customer.js"
+}
 doctype_list_js = {"Customer": "public/js/customer_list.js"}
+
+scheduler_events = {
+    "daily": ["colprocah_colegio.seguros.tasks.daily"],
+    "daily_long": ["colprocah_colegio.cobranza.generador.tarea_diaria"]
+}
+
+override_doctype_dashboards = {
+    "Customer": [
+        "colprocah_colegio.seguros.dashboard.customer",
+        "colprocah_colegio.cobranza.dashboard.customer"
+    ]
+}
 
 # Scheduled Tasks
 # ---------------

@@ -13,7 +13,7 @@ def check_app_permission():
 	allowed = set(frappe.get_user().get_can_read() or [])
 	modules = frappe.get_all(
 		"DocType",
-		filters={"module": ["in", ["Colprocah Colegio", "Seguros"]], "istable": 0},
+		filters={"module": ["in", ["Colprocah Colegio", "Seguros", "Cobranza"]], "istable": 0},
 		pluck="name",
 	)
 	return bool(allowed.intersection(modules)) or frappe.has_permission("Sales Invoice", ptype="read")

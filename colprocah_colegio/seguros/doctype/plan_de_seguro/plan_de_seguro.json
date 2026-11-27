@@ -1,24 +1,211 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "field:nombre_plan",
  "creation": "2024-08-06 17:51:05.439385",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "section_break_crz3"
+  "nombre_plan",
+  "poliza",
+  "aseguradora",
+  "tipo_seguro",
+  "column_break_gen",
+  "activo",
+  "con_dependientes",
+  "edad_maxima_ingreso",
+  "condiciones_vigentes_section",
+  "suma_asegurada",
+  "cuota_mensual",
+  "column_break_cond",
+  "vigencia_desde",
+  "vigencia_hasta",
+  "historial_section",
+  "condiciones",
+  "facturacion_section",
+  "item",
+  "item_name",
+  "column_break_fact",
+  "price_list",
+  "subscription_plan",
+  "cobertura_section",
+  "descripcion_cobertura",
+  "connections_tab"
  ],
  "fields": [
   {
-   "fieldname": "section_break_crz3",
-   "fieldtype": "Section Break"
+   "fieldname": "nombre_plan",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nombre del Plan",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "poliza",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Póliza",
+   "options": "Poliza de Seguro",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "poliza.aseguradora",
+   "fieldname": "aseguradora",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Aseguradora",
+   "options": "Aseguradora",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "poliza.tipo_seguro",
+   "fieldname": "tipo_seguro",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Tipo de Seguro",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_gen",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "description": "Solo los planes activos aceptan nuevas afiliaciones.",
+   "fieldname": "activo",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Activo"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.tipo_seguro=='Gastos Medicos'",
+   "fieldname": "con_dependientes",
+   "fieldtype": "Check",
+   "label": "Incluye Dependientes"
+  },
+  {
+   "description": "Edad máxima del colegiado al afiliarse. 0 = sin límite.",
+   "fieldname": "edad_maxima_ingreso",
+   "fieldtype": "Int",
+   "label": "Edad Máxima de Ingreso"
+  },
+  {
+   "fieldname": "condiciones_vigentes_section",
+   "fieldtype": "Section Break",
+   "label": "Condiciones Vigentes"
+  },
+  {
+   "fieldname": "suma_asegurada",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Suma Asegurada",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cuota_mensual",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Cuota Mensual",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_cond",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vigencia_desde",
+   "fieldtype": "Date",
+   "label": "Vigente Desde",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vigencia_hasta",
+   "fieldtype": "Date",
+   "label": "Vigente Hasta",
+   "read_only": 1
+  },
+  {
+   "description": "Suma asegurada y cuota de cada vigencia de la póliza. La cuota de cada fila se publica como precio del artículo con sus fechas de validez.",
+   "fieldname": "historial_section",
+   "fieldtype": "Section Break",
+   "label": "Condiciones por Vigencia"
+  },
+  {
+   "fieldname": "condiciones",
+   "fieldtype": "Table",
+   "label": "Condiciones",
+   "options": "Condicion Plan Seguro",
+   "reqd": 1
+  },
+  {
+   "fieldname": "facturacion_section",
+   "fieldtype": "Section Break",
+   "label": "Facturación"
+  },
+  {
+   "description": "Artículo del grupo Seguros con que se generan los cargos mensuales.",
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Artículo",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "item.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Nombre del Artículo",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_fact",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "La de Configuración de Cobranza.",
+   "fieldname": "price_list",
+   "fieldtype": "Link",
+   "label": "Lista de Precios",
+   "options": "Price List",
+   "read_only": 1
+  },
+  {
+   "fieldname": "subscription_plan",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Plan de Suscripción (anterior)",
+   "options": "Subscription Plan",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "cobertura_section",
+   "fieldtype": "Section Break",
+   "label": "Cobertura"
+  },
+  {
+   "fieldname": "descripcion_cobertura",
+   "fieldtype": "Text Editor",
+   "label": "Descripción de la Cobertura"
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Conexiones",
+   "show_dashboard": 1
   }
  ],
- "index_web_pages_for_search": 1,
+ "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2024-08-06 17:51:05.439385",
+ "modified": "2026-11-28 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Seguros",
  "name": "Plan de Seguro",
+ "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
   {
@@ -32,8 +219,35 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Usuario de Seguros",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User"
   }
  ],
+ "search_fields": "poliza,item",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []

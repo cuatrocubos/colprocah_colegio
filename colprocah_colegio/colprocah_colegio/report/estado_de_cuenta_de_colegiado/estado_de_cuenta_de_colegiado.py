@@ -59,11 +59,17 @@ def get_data(filters):
 
     mora_by_year = {int(r.year): r.total for r in mora_rows}
 
+    # Since the subscriptions were retired, what is owed lives in Cobranza's pending cargos
+    for r in cargos_pendientes(filters):
+        mora_by_year[int(r.year)] = (mora_by_year.get(int(r.year)) or 0) + r.total
+
     pivot = {}
     for row in submitted:
         y = int(row.year)
         m = int(row.month)
         pivot.setdefault(y, {})[m] = row.total
+    for year in mora_by_year:
+        pivot.setdefault(year, {})
 
     data = []
     for year in sorted(pivot.keys()):
@@ -115,6 +121,29 @@ def get_columns():
         }
     ]
     return columns
+
+def cargos_pendientes(filters):
+    """Open CO-I cargos (Cobranza) by year of their period."""
+    if not frappe.db.exists("DocType", "Cargo"):
+        return []
+    conditions = ["item = 'CO-I'", "estado in ('Pendiente', 'Parcial')"]
+    values = {}
+    if filters and filters.get("customer"):
+        conditions.append("colegiado = %(customer)s")
+        values["customer"] = filters["customer"]
+    if filters and filters.get("from_date"):
+        conditions.append("periodo >= %(desde)s")
+        values["desde"] = str(filters["from_date"])[:7]
+    if filters and filters.get("to_date"):
+        conditions.append("periodo <= %(hasta)s")
+        values["hasta"] = str(filters["to_date"])[:7]
+    return frappe.db.sql(
+        f"""select left(periodo, 4) as year, sum(saldo) as total from tabCargo
+        where {" and ".join(conditions)} group by left(periodo, 4)""",
+        values,
+        as_dict=True,
+    )
+
 
 def build_filters(filters, docstatus):
     conditions = [

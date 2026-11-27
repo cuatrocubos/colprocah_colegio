@@ -1,16 +1,20 @@
 {
  "actions": [],
- "allow_rename": 1,
+ "allow_rename": 0,
  "creation": "2024-12-16 14:21:32.307534",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
   "fecha_inicio",
-  "fecha_vencimiento"
+  "fecha_vencimiento",
+  "prima_anual",
+  "documento",
+  "observaciones"
  ],
  "fields": [
   {
+   "columns": 2,
    "fieldname": "fecha_inicio",
    "fieldtype": "Date",
    "in_list_view": 1,
@@ -18,17 +22,40 @@
    "reqd": 1
   },
   {
+   "columns": 2,
    "fieldname": "fecha_vencimiento",
    "fieldtype": "Date",
    "in_list_view": 1,
    "label": "Fecha de Vencimiento",
    "reqd": 1
+  },
+  {
+   "columns": 2,
+   "description": "Prima total pactada con la aseguradora para esta vigencia (opcional).",
+   "fieldname": "prima_anual",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Prima Anual"
+  },
+  {
+   "columns": 2,
+   "fieldname": "documento",
+   "fieldtype": "Attach",
+   "in_list_view": 1,
+   "label": "Póliza / Endoso"
+  },
+  {
+   "columns": 2,
+   "fieldname": "observaciones",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Observaciones"
   }
  ],
- "index_web_pages_for_search": 1,
+ "index_web_pages_for_search": 0,
  "istable": 1,
  "links": [],
- "modified": "2024-12-16 14:22:07.703112",
+ "modified": "2026-11-28 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Seguros",
  "name": "Renovaciones Poliza Seguro",
