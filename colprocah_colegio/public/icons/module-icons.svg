@@ -1,0 +1,13 @@
+<!-- Soft module icons for the Colegio dock and sidebar headers. They follow frappe's soft-icon
+     classes (see frappe/public/scss/common/icons.scss), so they draw in the holder's colour. -->
+<svg id="colprocah-colegio-module-symbols" aria-hidden="true" style="display: none;" class="icon" xmlns="http://www.w3.org/2000/svg">
+	<symbol id="icon-graduation-cap-soft" viewBox="0 0 24 24" class="soft-icon">
+		<path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.2a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0Z" class="soft-body"/>
+		<path d="M6 12.5V16c0 1.66 2.69 3 6 3s6-1.34 6-3v-3.5"/>
+		<path d="M22 10v6" class="soft-accent-line"/>
+	</symbol>
+	<symbol id="icon-shield-check-soft" viewBox="0 0 24 24" class="soft-icon">
+		<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z" class="soft-body"/>
+		<path d="m9 12 2 2 4-4" class="soft-accent-line"/>
+	</symbol>
+</svg>

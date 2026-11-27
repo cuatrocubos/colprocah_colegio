@@ -7,6 +7,28 @@ app_description = "Personalizacion Colprocah"
 app_email = "jgiron@cuatrocubos.com"
 app_license = "MIT"
 
+# Apps
+# ------------------
+
+app_home = "/desk/colegio"
+
+# The app's icon on Desktop. Its rail (Colegio, Seguros) is the Dock record shipped at
+# colprocah_colegio/dock/colprocah_colegio/colprocah_colegio.json, and each module ships its
+# Sidebar under <module>/sidebar/.
+add_to_apps_screen = [
+	{
+		"name": app_name,
+		"logo": "/assets/colprocah_colegio/images/colegio-logo.svg",
+		"title": "Colegio",
+		"route": app_home,
+		"has_permission": "colprocah_colegio.permissions.check_app_permission",
+		"sequence_id": 3,
+	}
+]
+
+# Dual-tone icons used by the dock and the sidebar headers
+app_include_icons = ["/assets/colprocah_colegio/icons/module-icons.svg"]
+
 # Includes in <head>
 # ------------------
 

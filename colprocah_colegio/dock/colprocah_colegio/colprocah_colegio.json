@@ -1,0 +1,31 @@
+{
+ "app": "colprocah_colegio",
+ "creation": "2026-11-26 23:58:22.129035",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "graduation-cap-soft",
+   "link_to": "Colegio",
+   "link_type": "Sidebar",
+   "title": "Colegio"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "shield-check-soft",
+   "link_to": "Seguros",
+   "link_type": "Sidebar",
+   "title": "Seguros"
+  }
+ ],
+ "modified": "2026-11-26 23:58:22.129035",
+ "modified_by": "Administrator",
+ "name": "colprocah_colegio",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}
