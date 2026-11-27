@@ -1,41 +1,65 @@
+// Copyright (c) 2026, Cuatrocubos Soluciones and contributors
+// For license information, please see license.txt
+
 frappe.query_reports["Estado de Cuenta de Colegiado"] = {
-    filters: [
-        {
-            fieldname: "customer",
-            label: __("Customer"),
-            fieldtype: "Link",
-            options: "Customer",
-            reqd: 1                   // mandatory — remove if you want it optional
-        },
-        {
-            fieldname: "from_date",
-            label: __("From Date"),
-            fieldtype: "Date",
-            reqd: 0                   // optional
-        },
-        {
-            fieldname: "to_date",
-            label: __("To Date"),
-            fieldtype: "Date",
-            reqd: 0                   // optional
-        }
-    ],
+	filters: [
+		{
+			fieldname: "customer",
+			label: __("Colegiado"),
+			fieldtype: "Link",
+			options: "Customer",
+			reqd: 1,
+			get_query: () => ({ filters: { codigo_colegiado: ["is", "set"] } }),
+		},
+		{ fieldname: "from_date", label: __("Desde"), fieldtype: "Date" },
+		{
+			fieldname: "to_date",
+			label: __("Hasta"),
+			fieldtype: "Date",
+			default: frappe.datetime.get_today(),
+			reqd: 1,
+		},
+		{
+			fieldname: "conceptos",
+			label: __("Conceptos"),
+			fieldtype: "Select",
+			options: ["Cuota Ordinaria", "Todos", "Un Concepto"],
+			default: "Cuota Ordinaria",
+		},
+		{
+			fieldname: "item",
+			label: __("Concepto"),
+			fieldtype: "Link",
+			options: "Item",
+			depends_on: "eval:doc.conceptos == 'Un Concepto'",
+		},
+		{
+			fieldname: "vista",
+			label: __("Vista"),
+			fieldtype: "Select",
+			options: ["Resumen Anual", "Cargos Pendientes", "Pagos"],
+			default: "Resumen Anual",
+		},
+	],
 
-    onload: function(report) {
-        // Auto-set from_date to start of current year, to_date to today
-        // Remove these lines if you prefer empty defaults
-        // report.set_filter_value("from_date", frappe.datetime.year_start());
-        report.set_filter_value("to_date", frappe.datetime.get_today());
-    },
-
-    formatter: function(value, row, column, data, default_formatter) {
-        value = default_formatter(value, row, column, data);
-        if (column.fieldname === "mora" && data && data.mora > 0) {
-            value = `<span style="color: red; font-weight: bold;">${value}</span>`;
-        }
-        if (column.fieldname === "total_pagado") {
-            value = `<span style="font-weight: bold;">${value}</span>`;
-        }
-        return value;
-    }
+	formatter(value, row, column, data, default_formatter) {
+		if (data && data.anio && column.fieldname.startsWith("month_") && !value) {
+			return ""; // empty months stay blank so paid / owed months stand out
+		}
+		value = default_formatter(value, row, column, data);
+		if (!data) return value;
+		if (data.es_pendiente && column.fieldtype === "Currency" && data[column.fieldname]) {
+			return `<span style="color: var(--red-600); font-weight: 600;">${value}</span>`;
+		}
+		if (data.es_pendiente && column.fieldname === "tipo") {
+			return `<span style="color: var(--red-600);">${value}</span>`;
+		}
+		if (column.fieldname === "total" || (column.fieldname === "saldo" && data.dias_vencido)) {
+			return `<span style="font-weight: 600;">${value}</span>`;
+		}
+		if (column.fieldname === "dias_vencido" && data.dias_vencido) {
+			return `<span style="color: var(--red-600);">${value}</span>`;
+		}
+		return value;
+	},
 };
