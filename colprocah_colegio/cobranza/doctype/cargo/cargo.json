@@ -8,7 +8,7 @@
  "field_order": [
   "colegiado",
   "nombre_colegiado",
-  "codigo_colegiado",
+  "numero_colegiacion",
   "lugar_trabajo",
   "cuenta",
   "column_break_col",
@@ -61,7 +61,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "codigo_colegiado",
+   "fieldname": "numero_colegiacion",
    "fieldtype": "Data",
    "in_standard_filter": 1,
    "label": "Código Colegiación",

@@ -26,11 +26,11 @@ class AfiliaciondeSeguro(Document):
 		datos = frappe.db.get_value(
 			"Customer",
 			self.colegiado,
-			["customer_name", "codigo_colegiado", "numero_identificacion", "fecha_nacimiento"],
+			["customer_name", "numero_colegiacion", "numero_identificacion", "fecha_nacimiento"],
 			as_dict=1,
 		)
 		self.nombre_colegiado = datos.customer_name
-		self.codigo_colegiado = datos.codigo_colegiado
+		self.numero_colegiacion = datos.numero_colegiacion
 		self.numero_identificacion = datos.numero_identificacion
 		self.fecha_nacimiento = datos.fecha_nacimiento
 

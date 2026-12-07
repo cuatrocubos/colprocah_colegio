@@ -4,4 +4,4 @@
 *.swp
 tags
 colprocah_colegio/docs/current
-node_modules/
+node_modules/.impeccable/

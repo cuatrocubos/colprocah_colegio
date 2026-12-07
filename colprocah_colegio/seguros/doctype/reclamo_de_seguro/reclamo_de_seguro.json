@@ -9,7 +9,7 @@
   "afiliacion",
   "colegiado",
   "nombre_colegiado",
-  "codigo_colegiado",
+  "numero_colegiacion",
   "column_break_af",
   "plan",
   "poliza",
@@ -62,8 +62,8 @@
    "read_only": 1
   },
   {
-   "fetch_from": "afiliacion.codigo_colegiado",
-   "fieldname": "codigo_colegiado",
+   "fetch_from": "afiliacion.numero_colegiacion",
+   "fieldname": "numero_colegiacion",
    "fieldtype": "Data",
    "label": "Código Colegiación",
    "read_only": 1
@@ -270,7 +270,7 @@
    "role": "Accounts User"
   }
  ],
- "search_fields": "nombre_colegiado,codigo_colegiado",
+ "search_fields": "nombre_colegiado,numero_colegiacion",
  "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "DESC",

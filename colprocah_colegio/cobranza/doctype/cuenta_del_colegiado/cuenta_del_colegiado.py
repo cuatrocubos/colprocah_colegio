@@ -16,11 +16,11 @@ class CuentadelColegiado(Document):
 		datos = frappe.db.get_value(
 			"Customer",
 			self.colegiado,
-			["customer_name", "codigo_colegiado", "condicion", "lugar_trabajo"],
+			["customer_name", "numero_colegiacion", "condicion", "lugar_trabajo"],
 			as_dict=1,
 		)
 		self.nombre_colegiado = datos.customer_name
-		self.codigo_colegiado = datos.codigo_colegiado
+		self.numero_colegiacion = datos.numero_colegiacion
 		self.condicion = datos.condicion
 		self.lugar_trabajo = datos.lugar_trabajo
 		self.validate_cargos_programados()

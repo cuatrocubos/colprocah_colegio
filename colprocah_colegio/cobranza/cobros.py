@@ -184,7 +184,7 @@ def buscar_columna(encabezado, palabras):
 def buscar_colegiado(clave):
 	if frappe.db.exists("Customer", clave):
 		return clave
-	for campo in ("codigo_colegiado", "numero_identificacion"):
+	for campo in ("numero_colegiacion", "numero_identificacion"):
 		nombre = frappe.db.get_value("Customer", {campo: clave}, "name")
 		if nombre:
 			return nombre
@@ -206,7 +206,7 @@ def buscar_colegiado(clave):
 def crear_facturas(cobro, colegiado, filas):
 	"""One submitted Sales Invoice per period paid."""
 	cfg = get_config()
-	codigo = frappe.db.get_value("Customer", colegiado, "codigo_colegiado")
+	codigo = frappe.db.get_value("Customer", colegiado, "numero_colegiacion")
 	por_periodo = defaultdict(list)
 	for f in filas:
 		por_periodo[f.periodo].append(f)
@@ -223,7 +223,7 @@ def crear_facturas(cobro, colegiado, filas):
 				"due_date": cobro.fecha,
 				"tipo_comprobante": cfg.tipo_comprobante or "Recibo",
 				"custom_original_posting_date": rango_periodo(periodo)[0],
-				"codigo_colegiado": codigo,
+				"numero_colegiacion": codigo,
 				"cobro": cobro.name,
 				"disable_rounded_total": 1,
 				"ignore_pricing_rule": 1,
@@ -286,7 +286,7 @@ def crear_pago(cobro, fila, facturas):
 			"reference_no": cobro.referencia or cobro.name,
 			"reference_date": cobro.fecha_referencia or cobro.fecha,
 			"cobro": cobro.name,
-			"codigo_colegiado": frappe.db.get_value("Customer", fila.colegiado, "codigo_colegiado"),
+			"numero_colegiacion": frappe.db.get_value("Customer", fila.colegiado, "numero_colegiacion"),
 			"remarks": _("Cobro {0} — pagado por {1}, referencia {2}").format(
 				cobro.name, cobro.nombre_pagador, cobro.referencia or "—"
 			),

@@ -36,7 +36,7 @@ def get_cargos(filters):
 	query = (
 		frappe.qb.from_(c)
 		.select(
-			c.name, c.colegiado, c.nombre_colegiado, c.codigo_colegiado, c.lugar_trabajo, c.periodo,
+			c.name, c.colegiado, c.nombre_colegiado, c.numero_colegiacion, c.lugar_trabajo, c.periodo,
 			c.origen, c.item, c.descripcion, c.prioridad, c.monto, c.monto_facturado, c.saldo, c.estado,
 			c.fecha_vencimiento,
 		)
@@ -87,7 +87,7 @@ def por_colegiado(cargos, filters):
 	lista = periodos(filters)
 	columns = [
 		{"fieldname": "colegiado", "label": _("Colegiado"), "fieldtype": "Link", "options": "Customer", "width": 120},
-		{"fieldname": "codigo_colegiado", "label": _("Código"), "fieldtype": "Data", "width": 90},
+		{"fieldname": "numero_colegiacion", "label": _("Código"), "fieldtype": "Data", "width": 90},
 		{"fieldname": "nombre_colegiado", "label": _("Nombre"), "fieldtype": "Data", "width": 240},
 		{"fieldname": "nombre_lugar_trabajo", "label": _("Lugar de Trabajo"), "fieldtype": "Data", "width": 220},
 	]
@@ -103,7 +103,7 @@ def por_colegiado(cargos, filters):
 			c.colegiado,
 			{
 				"colegiado": c.colegiado,
-				"codigo_colegiado": c.codigo_colegiado,
+				"numero_colegiacion": c.numero_colegiacion,
 				"nombre_colegiado": c.nombre_colegiado,
 				"lugar_trabajo": c.lugar_trabajo,
 				"nombre_lugar_trabajo": c.nombre_lugar_trabajo,
@@ -120,7 +120,7 @@ def columnas_detalle():
 	return [
 		{"fieldname": "name", "label": _("Cargo"), "fieldtype": "Link", "options": "Cargo", "width": 150},
 		{"fieldname": "periodo", "label": _("Período"), "fieldtype": "Data", "width": 80},
-		{"fieldname": "codigo_colegiado", "label": _("Código"), "fieldtype": "Data", "width": 90},
+		{"fieldname": "numero_colegiacion", "label": _("Código"), "fieldtype": "Data", "width": 90},
 		{"fieldname": "nombre_colegiado", "label": _("Nombre"), "fieldtype": "Data", "width": 220},
 		{"fieldname": "nombre_lugar_trabajo", "label": _("Lugar de Trabajo"), "fieldtype": "Data", "width": 180},
 		{"fieldname": "origen", "label": _("Origen"), "fieldtype": "Data", "width": 90},

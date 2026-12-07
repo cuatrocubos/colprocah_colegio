@@ -238,7 +238,7 @@ def resumen(filters, pagos, pendientes):
 	colegiado = frappe.db.get_value(
 		"Customer",
 		filters.customer,
-		["customer_name", "codigo_colegiado", "condicion", "fecha_ingreso"],
+		["customer_name", "numero_colegiacion", "condicion", "fecha_ingreso"],
 		as_dict=True,
 	) or frappe._dict()
 	company = frappe.defaults.get_user_default("company") or frappe.defaults.get_global_default("company")
@@ -254,7 +254,7 @@ def resumen(filters, pagos, pendientes):
 
 	return [
 		{"label": _("Colegiado"), "value": colegiado.customer_name or filters.customer, "datatype": "Data"},
-		{"label": _("Código"), "value": colegiado.codigo_colegiado or "—", "datatype": "Data"},
+		{"label": _("Código"), "value": colegiado.numero_colegiacion or "—", "datatype": "Data"},
 		{
 			"label": _("Condición"),
 			"value": colegiado.condicion or "—",

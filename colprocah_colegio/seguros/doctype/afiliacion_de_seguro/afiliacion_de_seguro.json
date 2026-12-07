@@ -8,7 +8,7 @@
  "field_order": [
   "colegiado",
   "nombre_colegiado",
-  "codigo_colegiado",
+  "numero_colegiacion",
   "numero_identificacion",
   "fecha_nacimiento",
   "column_break_col",
@@ -58,8 +58,8 @@
    "read_only": 1
   },
   {
-   "fetch_from": "colegiado.codigo_colegiado",
-   "fieldname": "codigo_colegiado",
+   "fetch_from": "colegiado.numero_colegiacion",
+   "fieldname": "numero_colegiacion",
    "fieldtype": "Data",
    "in_list_view": 1,
    "in_standard_filter": 1,
@@ -305,7 +305,7 @@
    "role": "Sales User"
   }
  ],
- "search_fields": "nombre_colegiado,codigo_colegiado,plan",
+ "search_fields": "nombre_colegiado,numero_colegiacion,plan",
  "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "DESC",

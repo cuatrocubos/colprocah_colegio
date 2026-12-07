@@ -94,12 +94,12 @@ def name_tokens(text):
 
 class Customers:
 	def __init__(self):
-		rows = frappe.db.sql("select name, customer_name, codigo_colegiado from tabCustomer", as_dict=True)
+		rows = frappe.db.sql("select name, customer_name, numero_colegiacion from tabCustomer", as_dict=True)
 		self.by_codigo = {}
 		self.tokens = {}
 		for r in rows:
-			if r.codigo_colegiado and r.codigo_colegiado.strip().isdigit():
-				self.by_codigo[int(r.codigo_colegiado)] = r.name
+			if r.numero_colegiacion and r.numero_colegiacion.strip().isdigit():
+				self.by_codigo[int(r.numero_colegiacion)] = r.name
 			self.tokens[r.name] = set(re.findall(r"[A-Z]{2,}", norm(r.customer_name)))
 		self.names = {r.name: r.customer_name for r in rows}
 

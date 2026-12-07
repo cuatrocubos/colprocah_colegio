@@ -125,7 +125,7 @@ class Generador:
 			self.colegiados[colegiado] = frappe.db.get_value(
 				"Customer",
 				colegiado,
-				["name", "customer_name", "codigo_colegiado", "lugar_trabajo", "condicion"],
+				["name", "customer_name", "numero_colegiacion", "lugar_trabajo", "condicion"],
 				as_dict=1,
 			)
 		return self.colegiados[colegiado]
@@ -155,7 +155,7 @@ class Generador:
 				"doctype": "Cargo",
 				"colegiado": colegiado,
 				"nombre_colegiado": datos.customer_name,
-				"codigo_colegiado": datos.codigo_colegiado,
+				"numero_colegiacion": datos.numero_colegiacion,
 				"lugar_trabajo": datos.lugar_trabajo,
 				"cuenta": extra.pop("cuenta", None) or colegiado,
 				"periodo": self.periodo,

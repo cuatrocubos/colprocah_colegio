@@ -148,22 +148,11 @@ doc_events = {
     "Payment Entry": {
         "on_submit": "colprocah_colegio.fam_cobros.create_loan_repayments",
         "on_cancel": "colprocah_colegio.fam_cobros.cancel_loan_repayments"
-    },
-    "Loan": {
-        "validate": [
-            "colprocah_colegio.lending.set_applicant_details",
-            "colprocah_colegio.lending.validate_numero_prestamo"
-        ],
-        "before_update_after_submit": "colprocah_colegio.lending.validate_numero_prestamo",
-        "on_update_after_submit": "colprocah_colegio.lending.sync_numero_prestamo"
-    },
-    "Loan Application": {
-        "validate": "colprocah_colegio.lending.set_applicant_details"
     }
+    # Loan / Loan Application customizations live in cuatrocubos_lending
 }
 
 after_migrate = [
-    "colprocah_colegio.lending.setup_loan_fields",
     "colprocah_colegio.fam_cobros.setup_fam_collections",
     "colprocah_colegio.cobranza.setup.after_migrate"
 ]

@@ -9,7 +9,7 @@ frappe.query_reports["Estado de Cuenta de Colegiado"] = {
 			fieldtype: "Link",
 			options: "Customer",
 			reqd: 1,
-			get_query: () => ({ filters: { codigo_colegiado: ["is", "set"] } }),
+			get_query: () => ({ filters: { numero_colegiacion: ["is", "set"] } }),
 		},
 		{ fieldname: "from_date", label: __("Desde"), fieldtype: "Date" },
 		{

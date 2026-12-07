@@ -302,7 +302,7 @@ en `/mnt/volume_nyc1_01/backups/dbs/sac.colprocah.com/` (`20261118_233943`, `202
 ### Código
 
 `colprocah_colegio` en `version-16` hasta `fdb0ddc`, con `bench migrate` y reinicio de web y workers.
-Crea el artículo `PREST-FAM` y los campos de la sección 6 y los de préstamo (`codigo_colegiado`,
+Crea el artículo `PREST-FAM` y los campos de la sección 6 y los de préstamo (`numero_colegiacion`,
 `numero_prestamo`, `applicant_name`).
 
 Cuentas: se usan las que ya existían, **`20001004 - CXPAGAR FAM PRESTAMOS`** (COLPROCAH) y **`11301009 -

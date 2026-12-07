@@ -7,7 +7,7 @@
  "engine": "InnoDB",
  "field_order": [
   "colegiado",
-  "codigo_colegiado",
+  "numero_colegiacion",
   "nombre_colegiado",
   "pendiente",
   "monto",
@@ -28,7 +28,7 @@
   },
   {
    "columns": 1,
-   "fieldname": "codigo_colegiado",
+   "fieldname": "numero_colegiacion",
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Código",

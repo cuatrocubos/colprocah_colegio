@@ -5,7 +5,11 @@ from frappe import _
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 from frappe.utils import flt
 
-from colprocah_colegio.lending import lending_installed
+
+def lending_installed():
+	"""Lending is optional on the sites this app runs on."""
+	return frappe.db.exists("DocType", "Loan")
+
 
 # Cuotas de préstamos FAM (Lending) cobradas en COLPROCAH.
 #

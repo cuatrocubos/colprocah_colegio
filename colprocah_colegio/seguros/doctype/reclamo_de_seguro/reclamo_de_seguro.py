@@ -21,7 +21,7 @@ class ReclamodeSeguro(Document):
 		for campo in (
 			"colegiado",
 			"nombre_colegiado",
-			"codigo_colegiado",
+			"numero_colegiacion",
 			"plan",
 			"poliza",
 			"aseguradora",

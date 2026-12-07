@@ -18,7 +18,7 @@ def execute(filters=None):
 def get_columns():
 	return [
 		{"fieldname": "afiliacion", "label": _("Afiliación"), "fieldtype": "Link", "options": "Afiliacion de Seguro", "width": 140},
-		{"fieldname": "codigo_colegiado", "label": _("Código"), "fieldtype": "Data", "width": 90},
+		{"fieldname": "numero_colegiacion", "label": _("Código"), "fieldtype": "Data", "width": 90},
 		{"fieldname": "colegiado", "label": _("Colegiado"), "fieldtype": "Link", "options": "Customer", "width": 120},
 		{"fieldname": "nombre_colegiado", "label": _("Nombre"), "fieldtype": "Data", "width": 240},
 		{"fieldname": "numero_identificacion", "label": _("Identificación"), "fieldtype": "Data", "width": 130},
@@ -42,7 +42,7 @@ def get_data(filters, fecha):
 		frappe.qb.from_(af)
 		.select(
 			af.name.as_("afiliacion"),
-			af.codigo_colegiado,
+			af.numero_colegiacion,
 			af.colegiado,
 			af.nombre_colegiado,
 			af.numero_identificacion,

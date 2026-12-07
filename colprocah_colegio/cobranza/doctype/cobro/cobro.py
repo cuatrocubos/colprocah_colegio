@@ -54,9 +54,9 @@ class Cobro(Document):
 				frappe.throw(_("Fila {0}: {1} está repetido.").format(c.idx, c.colegiado))
 			vistos.add(c.colegiado)
 			datos = frappe.db.get_value(
-				"Customer", c.colegiado, ["customer_name", "codigo_colegiado"], as_dict=1
+				"Customer", c.colegiado, ["customer_name", "numero_colegiacion"], as_dict=1
 			)
-			c.nombre_colegiado, c.codigo_colegiado = datos.customer_name, datos.codigo_colegiado
+			c.nombre_colegiado, c.numero_colegiacion = datos.customer_name, datos.numero_colegiacion
 			c.pendiente = flt(sum(flt(x.saldo) for x in cargos_abiertos(c.colegiado)), PRECISION)
 
 	def set_aplicaciones(self):
