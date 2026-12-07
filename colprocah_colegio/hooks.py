@@ -7,12 +7,14 @@ app_description = "Personalizacion Colprocah"
 app_email = "jgiron@cuatrocubos.com"
 app_license = "MIT"
 
+required_apps = ["erpnext", "cuatrocubos_colegio"]
+
 # Apps
 # ------------------
 
 app_home = "/desk/colegio"
 
-# The app's icon on Desktop. Its rail (Colegio, Seguros) is the Dock record shipped at
+# The app's icon on Desktop. Its rail (Colegio, Seguros; Cobranza is its own app) is the Dock record shipped at
 # colprocah_colegio/dock/colprocah_colegio/colprocah_colegio.json, and each module ships its
 # Sidebar under <module>/sidebar/.
 add_to_apps_screen = [
@@ -138,42 +140,26 @@ fixtures = [
 #	}
 # }
 
-doc_events = {
-    "Sales Invoice": {
-        "before_insert": "colprocah_colegio.events.sales_invoice.set_original_posting_date",
-        "validate": "colprocah_colegio.fam_cobros.validate_loan_lines",
-        "on_submit": "colprocah_colegio.cobranza.cobros.recalcular_cargos_de_factura",
-        "on_cancel": "colprocah_colegio.cobranza.cobros.recalcular_cargos_de_factura"
-    },
-    "Payment Entry": {
-        "on_submit": "colprocah_colegio.fam_cobros.create_loan_repayments",
-        "on_cancel": "colprocah_colegio.fam_cobros.cancel_loan_repayments"
-    }
-    # Loan / Loan Application customizations live in cuatrocubos_lending
-}
+# Loan / Loan Application customizations live in cuatrocubos_lending; the colegiado fields,
+# Cobranza (cargos, cobros, loan installments) in cuatrocubos_colegio, extended here with seguros.
 
-after_migrate = [
-    "colprocah_colegio.fam_cobros.setup_fam_collections",
-    "colprocah_colegio.cobranza.setup.after_migrate"
-]
-
-doctype_js = {
-    "Sales Invoice": "public/js/sales_invoice.js",
-    "Customer": "public/js/customer.js"
-}
-doctype_list_js = {"Customer": "public/js/customer_list.js"}
+after_migrate = ["colprocah_colegio.cobranza_fam.configurar"]
 
 scheduler_events = {
     "daily": ["colprocah_colegio.seguros.tasks.daily"],
-    "daily_long": ["colprocah_colegio.cobranza.generador.tarea_diaria"]
 }
 
 override_doctype_dashboards = {
-    "Customer": [
-        "colprocah_colegio.seguros.dashboard.customer",
-        "colprocah_colegio.cobranza.dashboard.customer"
-    ]
+    "Customer": ["colprocah_colegio.seguros.dashboard.customer"],
 }
+
+# Cobranza extension points (see cuatrocubos_colegio/hooks.py)
+cobranza_generar_cargos = ["colprocah_colegio.seguros.cobranza.generar_cargos"]
+cobranza_resumen_colegiado = ["colprocah_colegio.seguros.cobranza.resumen_colegiado"]
+cobranza_items_propios = ["colprocah_colegio.seguros.cobranza.items_propios"]
+cobranza_clasificar_borrador = ["colprocah_colegio.seguros.cobranza.clasificar_borrador"]
+cobranza_antes_del_corte = ["colprocah_colegio.seguros.cobranza.antes_del_corte"]
+cobranza_despues_de_crear_cuentas = ["colprocah_colegio.seguros.cobranza.prestamos_personales_manuales"]
 
 # Scheduled Tasks
 # ---------------

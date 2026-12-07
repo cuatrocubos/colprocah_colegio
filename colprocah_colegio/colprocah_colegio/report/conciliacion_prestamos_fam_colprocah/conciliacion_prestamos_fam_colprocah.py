@@ -2,7 +2,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt, getdate, today
 
-from colprocah_colegio.fam_cobros import COLPROCAH, FAM, ITEM, get_account, is_active
+from colprocah_colegio.cobranza_fam import COLPROCAH, FAM, ITEM, get_account, is_active
 
 # COLPROCAH's payable to FAM is shared with the legacy PREST-PER loans, so its balance can't be compared.
 # Instead: PREST-FAM lines billed in COLPROCAH vs the Loan Repayments they produced in FAM; the difference
@@ -78,7 +78,7 @@ def repayments(to_date):
 	return flt(
 		frappe.db.sql(
 			"""select coalesce(sum(amount_paid), 0) from `tabLoan Repayment`
-			where docstatus = 1 and company = %s and ifnull(colprocah_invoice_item, '') != ''
+			where docstatus = 1 and company = %s and ifnull(linea_factura_cobranza, '') != ''
 				and value_date <= %s""",
 			(FAM, to_date),
 		)[0][0]
@@ -87,14 +87,14 @@ def repayments(to_date):
 
 def lines_without_repayment(to_date):
 	lines = frappe.db.sql(
-		"""select si.name invoice, si.posting_date, si.customer, si.customer_name, sii.prestamo_fam loan,
+		"""select si.name invoice, si.posting_date, si.customer, si.customer_name, sii.prestamo loan,
 			sii.base_amount amount, si.outstanding_amount, si.is_return
 		from `tabSales Invoice Item` sii join `tabSales Invoice` si on si.name = sii.parent
 		where si.docstatus = 1 and si.company = %(company)s and sii.item_code = %(item)s
 			and si.posting_date <= %(to_date)s
 			and not exists (
 				select 1 from `tabLoan Repayment` lr
-				where lr.colprocah_invoice_item = sii.name and lr.docstatus = 1 and lr.value_date <= %(to_date)s
+				where lr.linea_factura_cobranza = sii.name and lr.docstatus = 1 and lr.value_date <= %(to_date)s
 			)
 		order by si.posting_date, si.name""",
 		{"company": COLPROCAH, "item": ITEM, "to_date": to_date},
